@@ -1326,6 +1326,14 @@ static dns_rcode_t read_domain(
       return RCODE_FORMAT_ERROR;
   } while(*parse->ptr);
   
+  /*-----------------------------------------------------------------------
+  ; each segment above only reserved room for itself and its trailing '.',
+  ; so make sure there's room for the NUL byte before writing it.
+  ;------------------------------------------------------------------------*/
+
+  if (data->dest.size < 1)
+    return RCODE_NO_MEMORY;
+
   parse->ptr++;
   parse->size--;
   *data->dest.ptr++ = '\0';
