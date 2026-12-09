@@ -1,8 +1,8 @@
 package = "org.conman.dns"
-version = "2.1.3-1"
+version = "2.1.4-1"
 source = {
    url = "git+https://github.com/spc476/SPCDNS.git",
-   tag = "v2.1.3"
+   tag = "v2.1.4"
 }
 description = {
    summary = "A Lua module to encode DNS queries and decode DNS answers.",
